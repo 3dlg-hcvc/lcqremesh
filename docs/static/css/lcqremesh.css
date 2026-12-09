@@ -1,0 +1,44 @@
+.caption {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.results-table { margin: 0 auto 1.5rem; font-size: 0.95rem; }
+.results-table th, .results-table td { text-align: center !important; vertical-align: middle !important; }
+.results-table td:first-child, .results-table th:first-child { text-align: left !important; }
+.results-table tr.ours { background-color: #f0f0f0; }
+
+/* four views on one canvas, with the methods' names over them */
+.panel-stage { position: relative; }
+.panel-stage canvas { width: 100%; display: block; cursor: grab; }
+.panel-stage canvas:active { cursor: grabbing; }
+.panel-labels { position: absolute; left: 0; top: 0; right: 0; display: grid; grid-auto-rows: 1fr; pointer-events: none; }
+.panel-label { padding: 0.4rem; text-align: center; font-size: 0.85rem; line-height: 1.25; }
+.panel-label b { display: block; font-size: 0.95rem; width: fit-content; margin: 0 auto; padding: 0 0.4rem; border-radius: 4px; background: rgba(255, 255, 255, 0.85); }
+.panel-label b.ours { background: #ececec; }
+.panel-label span { color: #777; background: rgba(255, 255, 255, 0.85); }
+
+/* interactive comparison */
+#viewer { margin-top: 1rem; }
+#viewer .panel-stage canvas { border: 1px solid #e5e5e5; border-radius: 6px; }
+.viewer-controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
+.viewer-controls .buttons { margin-bottom: 0; }
+.viewer-controls .buttons .button { margin-bottom: 0; }
+.viewer-controls .checkbox { font-size: 0.9rem; }
+
+video.teaser { width: 100%; display: block; }
+/* the pipeline figure: wider than the text column it sits in */
+.method-figure { display: block; width: 125%; max-width: 100vw; margin: 0.5rem 0 1rem -12.5%; }
+@media (max-width: 768px) { .method-figure { width: 100%; margin-left: 0; } }
+
+/* deformation: one clip per character with the four methods side by side (0.97%: the gap between its panels) */
+.deform-table { display: grid; grid-template-columns: 1.4rem 1fr; gap: 6px; align-items: center; }
+.deform-heads { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 0.97%; }
+.deform-head { font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+.deform-head.ours { background: #ececec; border-radius: 4px; }
+.deform-row-label { font-size: 0.85rem; color: #555; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; }
+.deform-clip { width: 100%; display: block; }
+@media (max-width: 700px) { .deform-head { font-size: 0.7rem; } }
+.deform-legend { display: flex; justify-content: center; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #555; margin-top: 0.75rem; }
+.deform-legend img { width: 160px; height: 10px; }

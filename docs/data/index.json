@@ -1,0 +1,187 @@
+[
+ {
+  "key": "jennifer",
+  "name": "Jennifer",
+  "lower": [
+   -0.704894927,
+   -0.842483875,
+   -1.0
+  ],
+  "size": [
+   1.409789854,
+   1.68496775,
+   2.0
+  ],
+  "azimuth": -15,
+  "methods": {
+   "autoremesher": {
+    "quads": 4685,
+    "loops": 17,
+    "families": 6
+   },
+   "crosslift": {
+    "quads": 3910,
+    "loops": 0,
+    "families": 0
+   },
+   "ours": {
+    "quads": 4605,
+    "loops": 49,
+    "families": 11
+   },
+   "artist": {
+    "quads": 4647,
+    "loops": 41,
+    "families": 10
+   }
+  }
+ },
+ {
+  "key": "dinosaur",
+  "name": "Argentinosaurus",
+  "lower": [
+   -0.186656363,
+   -1.0,
+   -0.522734989
+  ],
+  "size": [
+   0.373312726,
+   2.0,
+   1.045469978
+  ],
+  "azimuth": -30,
+  "methods": {
+   "autoremesher": {
+    "quads": 38490,
+    "loops": 273,
+    "families": 5
+   },
+   "crosslift": {
+    "quads": 31875,
+    "loops": 126,
+    "families": 2
+   },
+   "ours": {
+    "quads": 40148,
+    "loops": 548,
+    "families": 9
+   },
+   "artist": {
+    "quads": 37556,
+    "loops": 444,
+    "families": 27
+   }
+  }
+ },
+ {
+  "key": "rabbit",
+  "name": "Rabbit",
+  "lower": [
+   -0.984145326,
+   -0.50351916,
+   -1.0
+  ],
+  "size": [
+   1.968290652,
+   1.00703832,
+   2.0
+  ],
+  "azimuth": -30,
+  "methods": {
+   "autoremesher": {
+    "quads": 65557,
+    "loops": 247,
+    "families": 17
+   },
+   "crosslift": {
+    "quads": 58474,
+    "loops": 178,
+    "families": 13
+   },
+   "ours": {
+    "quads": 65986,
+    "loops": 409,
+    "families": 41
+   },
+   "artist": {
+    "quads": 66208,
+    "loops": 900,
+    "families": 94
+   }
+  }
+ },
+ {
+  "key": "mousey",
+  "name": "Mousey",
+  "lower": [
+   -0.874693651,
+   -0.471631945,
+   -1.0
+  ],
+  "size": [
+   1.749387302,
+   0.94326389,
+   2.0
+  ],
+  "azimuth": -30,
+  "methods": {
+   "autoremesher": {
+    "quads": 4867,
+    "loops": 12,
+    "families": 6
+   },
+   "crosslift": {
+    "quads": 4307,
+    "loops": 42,
+    "families": 8
+   },
+   "ours": {
+    "quads": 4791,
+    "loops": 99,
+    "families": 25
+   },
+   "artist": {
+    "quads": 4919,
+    "loops": 137,
+    "families": 19
+   }
+  }
+ },
+ {
+  "key": "man",
+  "name": "Marker Man",
+  "lower": [
+   -1.0,
+   -0.166191378,
+   -0.916666682
+  ],
+  "size": [
+   2.0,
+   0.332382756,
+   1.833333364
+  ],
+  "azimuth": -15,
+  "methods": {
+   "autoremesher": {
+    "quads": 5322,
+    "loops": 148,
+    "families": 16
+   },
+   "crosslift": {
+    "quads": 4532,
+    "loops": 38,
+    "families": 3
+   },
+   "ours": {
+    "quads": 5486,
+    "loops": 206,
+    "families": 24
+   },
+   "artist": {
+    "quads": 5064,
+    "loops": 180,
+    "families": 25
+   }
+  }
+ }
+]

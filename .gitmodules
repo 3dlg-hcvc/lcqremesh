@@ -1,0 +1,12 @@
+[submodule "cpp/third_party/autoremesher"]
+	path = cpp/third_party/autoremesher
+	url = https://github.com/huxingyi/autoremesher.git
+[submodule "cpp/third_party/libQEx"]
+	path = cpp/third_party/libQEx
+	url = https://github.com/hcebke/libQEx.git
+[submodule "cpp/third_party/OpenMesh"]
+	path = cpp/third_party/OpenMesh
+	url = https://gitlab.vci.rwth-aachen.de:9000/OpenMesh/OpenMesh.git
+[submodule "third_party/crosslift"]
+	path = third_party/crosslift
+	url = https://github.com/threedle/crosslift.git

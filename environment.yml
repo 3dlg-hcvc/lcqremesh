@@ -1,0 +1,28 @@
+# conda env create -f environment.yml && conda activate lcqremesh
+name: lcqremesh
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - numpy
+  - scipy
+  - numba
+  - pyyaml
+  - trimesh
+  - rtree                 # trimesh's closest-point queries
+  - scikit-sparse         # CHOLMOD sparse Cholesky for the field solves
+  - threadpoolctl
+  - pillow
+  - openmesh-python=1.2.1  # data/prepare.py: the decimator the dataset's inputs were made with
+  # to build the C++ drivers (cpp/build.sh)
+  - cmake>=3.20
+  - cxx-compiler
+  - tbb-devel
+  - zlib
+  - pip
+  - pip:
+      - potpourri3d       # heat-method geodesic distance for the collars
+      - polyscope         # optional: --render
+      - bpy==5.3.1        # data/prepare.py: Blender as a Python module, no Blender install needed
+      - huggingface_hub   # data/prepare.py: downloads the dataset
+      - -e .

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lcqremesh"
+version = "1.0.0"
+description = "LCQRemesh: loop-constrained quad remeshing for animation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "numba",
+    "pyyaml",
+    "trimesh",
+    "rtree",
+    "scikit-sparse",
+    "threadpoolctl",
+    "potpourri3d",
+]
+
+[project.optional-dependencies]
+render = ["polyscope", "pillow"]
+
+[project.scripts]
+lcqremesh = "lcqremesh.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lcqremesh*"]
+
+[tool.setuptools.package-data]
+lcqremesh = ["default.yaml"]

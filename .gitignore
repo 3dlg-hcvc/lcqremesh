@@ -1,0 +1,5 @@
+cpp/build/
+__pycache__/
+*.egg-info/
+imgui.ini
+data/lcqremesh/

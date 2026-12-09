@@ -1,0 +1,97 @@
+# LCQRemesh parameters. Lengths are in units of the target quad edge length h = sqrt(area / target_quads)
+# unless stated otherwise. Override with `lcqremesh --config FILE.yaml` or `--set key=value`.
+
+# Target number of quads. The grid density follows the field's conformal scale, so the count lands near it.
+target_quads: 5000
+# Seconds after which collar sizes still being meshed are dropped (at 90% of it); the final pass comes after.
+time_limit: 600
+# Candidate collar sizes are meshed in parallel, one process each.
+workers: 10
+
+# Mirror symmetry (paper Sec. 3.5). An input whose mirror image -- in a coordinate plane through the origin, else
+# in the plane it is most nearly symmetric in -- lies within `tolerance` h of its surface for all but `share` of
+# it, and nowhere farther than `limit`, is meshed exactly symmetric; any other input is meshed as it is. The field
+# runs along the plane within `strip` of it, and within `margin` the collars and the given field give way where
+# they run more than `turn` degrees off it.
+symmetry:
+  enabled: true
+  tolerance: 0.25
+  share: 0.01
+  limit: 0.5
+  strip: 0.5
+  margin: 2.0
+  turn: 15.0
+
+# Collapse needle triangles and flip caps before meshing; slivers make the parameterization fold.
+clean_triangles: true
+
+# --- Field processing (paper Sec. 3.2) ---
+# Replace the field on the least confident share of faces with the principal curvature directions
+# (needs a per-face `confidence` in the field file; 0 keeps the field as given).
+curvature_share: 0.25
+# Align the field with every boundary; faces within `boundary_free_steps` of a boundary may turn freely.
+align_boundary: true
+boundary_free_steps: 4.0
+# Collar sizes k (grid levels of concentric rings round every opening but the longest) to try; the mesh with the
+# most varied loops is kept.
+collar_sizes: [0, 4, 8, 12]
+# Openings shorter than this round (nostrils, ear canals) get a collar only as far out as the field already runs
+# round them.
+hole_collar_min_perimeter: 8.0
+# Time step of the heat method for the collars' distance, in squared mean edge lengths.
+collar_smoothing: 1.0
+# Collars round the tips of protrusions (fingers, ears, limbs).
+protrusion_collars: true
+# Cancel +1/-1 singularity pairs closer than this.
+cancel_dipoles_closer_than: 2.0
+# Move singularities closer than this to a boundary 1.5-2 h away from it.
+rim_clearance: 1.0
+
+# --- Loop extraction (paper Sec. 3.3) ---
+rings:
+  # Seed spacing; a trace runs both ways from each seed.
+  cell: 1.5
+  # A trace is closed when it returns within `tolerance` of its seed, heading the same way, after at least
+  # `min_arc`; the gap is bridged through the dual graph.
+  tolerance: 2.5
+  min_arc: 8.0
+  # Longest trace followed, in model units.
+  max_length: 8.0
+  # A loop family is constrained when its sideways shift per turn on the unconstrained map is at most
+  # min(max_holonomy, max_relative_holonomy * length / h) + 0.5 grid rows.
+  max_relative_holonomy: 0.08
+  max_holonomy: 4.0
+  # Loops with the same shift farther apart than this (model units) are told apart.
+  cluster_radius: 0.15
+
+# --- Choosing among collar sizes ---
+# Closed edge loops weighted per family of parallel loops: the first `cap` count 1, further ones `beyond`.
+variety:
+  cap: 5
+  beyond: 0.1
+
+# --- Meshing ---
+# Where the quads lose part of the surface (input faces over `distance` from the quads, more than `tolerance` of
+# the area), the lost faces and `rings` more around them get `around` quads round their surface (at most `finest`
+# times the nominal density; `plate_finest` near thin plates' edges within `plate_reach`, for parts under
+# `plate_area` of the surface), more at each try. Where more than `shape_tolerance` of the area lies over `shape`
+# off -- small features cut flat -- the density there goes up by the next `boost`, if that is at most `shape_area`
+# of the surface.
+coverage:
+  distance: 0.75
+  tolerance: 0.005
+  around: [4, 6, 8]
+  finest: 8.0
+  plate_finest: 1.0
+  plate_reach: 3.0
+  plate_area: 0.01
+  shape: 0.25
+  shape_tolerance: 0.001
+  shape_area: 0.05
+  boost: [1.5, 1.5, 1.5]
+  rings: 3
+# Laplacian relaxation of the quads on the surface before untangling: `rounds` rounds, each moving every interior
+# vertex `step` of the way to its neighbours' mean, unless that folds a quad.
+relax:
+  rounds: 3
+  step: 0.5

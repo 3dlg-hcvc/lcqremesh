@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="LCQRemesh: Loop-Constrained Quad Remeshing for Animation">
+  <meta name="keywords" content="LCQRemesh, quad remeshing, retopology, edge loops, cross field, animation">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>LCQRemesh: Loop-Constrained Quad Remeshing for Animation</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/lcqremesh.css">
+  <script type="importmap">
+    {"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                 "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">LCQRemesh: Loop-Constrained Quad Remeshing for Animation</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://egorfokin.github.io/">Egor Fokin</a>,</span>
+              <span class="author-block"><a href="https://www.linkedin.com/in/aryafaghihy/">Arya Faghihy</a>,</span>
+              <span class="author-block"><a href="https://iv-t.github.io/">Hou In Ivan Tam</a>,</span>
+              <span class="author-block"><a href="https://msavva.github.io/">Manolis Savva</a></span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Simon Fraser University</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- TODO: link the paper once it is public -->
+                <span class="link-block">
+                  <a class="external-link button is-normal is-rounded is-dark" disabled>
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>Paper (coming soon)</span>
+                  </a>
+                </span>
+                <!-- TODO: point to YouTube once uploaded -->
+                <span class="link-block">
+                  <a href="./visuals/lcqremesh_video.mp4" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                    <span>Video</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/3dlg-hcvc/lcqremesh" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/datasets/3dlg-hcvc/lcqremesh" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-database"></i></span>
+                    <span>Data</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container is-max-desktop has-text-centered">
+      <video class="teaser" autoplay muted loop playsinline poster="./visuals/teaser_poster.jpg">
+        <source src="./visuals/teaser.mp4" type="video/mp4">
+      </video>
+      <p class="caption">All 101 characters of our benchmark remeshed by LCQRemesh; each color marks one family of parallel edge loops.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              While recent 3D generative models can synthesize detailed shapes in seconds, their outputs are often dense, unstructured triangle meshes that cannot be directly animated.
+              Converting them into animation-ready quad meshes still requires significant manual effort, particularly to form <em>edge loops</em>: closed rings of edges around deforming regions such as the eyes, mouth, and joints that prevent tearing and distortion during motion.
+              Classical remeshing methods optimize low-level geometric properties and miss these semantic loops, while recent VLM approaches capture them in image space but struggle to preserve them in the final 3D mesh.
+            </p>
+            <p>
+              We present <strong>LCQRemesh</strong>, a method that combines classical remeshing and VLMs to produce high-quality quad meshes with artist-like edge loops.
+              LCQRemesh extracts candidate loops from a VLM-lifted 3D direction field and enforces their closure via lightweight linear constraints during parameterization, yielding closed rings of edges in the final mesh.
+              Evaluated on a curated set of artist-created meshes, LCQRemesh reproduces 36.0% of ground-truth edge loops, 10 percentage points more than the best baseline, while achieving the highest mesh quality and deforming significantly closer to handmade topology under artist-created animation rigs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Method</h2>
+          <img src="./visuals/method.jpg" alt="Overview of the pipeline: VLM drawings, processed cross field, traced field lines, closed lines by family, loop constraints, parameterization, quad mesh" class="method-figure">
+          <div class="content has-text-justified">
+            <p>
+              <strong>Cross field.</strong> A VLM draws quad topology on renders of the input; we lift the drawings to a 3D cross field following CrossLift and process it: low-confidence directions are replaced by principal curvature directions, the field is aligned with every opening through collars of concentric rings, close singularity pairs are cancelled, and singularities are moved off the boundaries.
+            </p>
+            <p>
+              <strong>Loop extraction.</strong> We trace field lines from seed points, group the closed ones into families of parallel candidate loops, and keep one loop per family as a constraint.
+            </p>
+            <p>
+              <strong>Parameterization and meshing.</strong> Guided by the processed cross field, we flatten the surface into the <em>uv</em> plane while requiring that the grid lines along each constrained loop close. The grid lines become the edges of the quad mesh, producing closed edge loops in the output.
+              Mirror-symmetric inputs are meshed exactly symmetric.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <h2 class="title is-3">Comparison</h2>
+          <div class="content has-text-centered">
+            <p>The characters of the paper's qualitative figure, remeshed by AutoRemesher, CrossLift and LCQRemesh at the artist mesh's quad count, next to the artist's mesh.</p>
+          </div>
+          <div id="viewer">
+            <div class="viewer-controls">
+              <div class="viewer-tabs buttons has-addons is-centered"></div>
+              <label class="checkbox"><input type="checkbox" id="viewer-loops" checked> edge loops</label>
+              <label class="checkbox"><input type="checkbox" id="viewer-wire" checked> wireframe</label>
+            </div>
+            <div class="panel-stage">
+              <canvas></canvas>
+              <div class="panel-labels"></div>
+            </div>
+            <p class="viewer-status caption"></p>
+          </div>
+          <noscript><p>The 3D viewer needs JavaScript and WebGL.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Results</h2>
+          <div class="content has-text-justified">
+            <p>
+              On 101 artist-made meshes, LCQRemesh reproduces the most edge loops with the best edge alignment and quad quality (<em>Static</em>), and deforms closest to the artist's mesh under face rigs (<em>Animation</em>: 10 characters).
+            </p>
+          </div>
+          <div class="table-container">
+            <table class="table results-table is-narrow">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th colspan="5">Static</th>
+                  <th colspan="2">Animation</th>
+                </tr>
+                <tr>
+                  <th>Method</th>
+                  <th>Loops (%) &uarr;</th>
+                  <th>Edge dir. (&deg;) &darr;</th>
+                  <th>SJ &uarr;</th>
+                  <th>CD (&times;10<sup>&minus;3</sup>) &darr;</th>
+                  <th>Time (s) &darr;</th>
+                  <th>Normal err. (&deg;) &darr;</th>
+                  <th>Lowest (%) &uarr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>CrossLift</td><td>11.8</td><td>12.1</td><td>0.907</td><td><b>1.69</b></td><td>732.1</td><td>5.1</td><td>27</td></tr>
+                <tr><td>AutoRemesher</td><td>26.0</td><td>11.3</td><td>0.942</td><td>4.52</td><td><b>8.4</b></td><td>7.8</td><td>13</td></tr>
+                <tr class="ours"><td>LCQRemesh (ours)</td><td><b>36.0</b></td><td><b>10.7</b></td><td><b>0.969</b></td><td>2.16</td><td>89.8</td><td><b>4.0</b></td><td><b>61</b></td></tr>
+                <tr><td>Artist</td><td>100.0</td><td>0.0</td><td>0.913</td><td>0.23</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <h2 class="title is-3">Deformation</h2>
+          <div class="content has-text-justified" style="max-width: 48rem; margin: 0 auto 1rem;">
+            <p>
+              Edge loops matter once a mesh moves. The characters' own face rigs move the remeshes the way they move the
+              artist's mesh; each remesh is painted by how far its normals stray from the artist's posed surface. Without
+              loops around the eyes and mouth, the lids and lips crease and fold.
+            </p>
+          </div>
+          <div class="deform-table" id="deformation">
+            <div></div>
+            <div class="deform-heads">
+              <div class="deform-head">AutoRemesher</div>
+              <div class="deform-head">CrossLift</div>
+              <div class="deform-head ours">LCQRemesh (ours)</div>
+              <div class="deform-head">Artist</div>
+            </div>
+            <div class="deform-row-label">Emo</div>
+            <video class="deform-clip" autoplay muted loop playsinline src="./visuals/deformation/emo.mp4"></video>
+            <div class="deform-row-label">Einar</div>
+            <video class="deform-clip" autoplay muted loop playsinline src="./visuals/deformation/einar.mp4"></video>
+            <div class="deform-row-label">Old man</div>
+            <video class="deform-clip" autoplay muted loop playsinline src="./visuals/deformation/oldman.mp4"></video>
+          </div>
+          <div class="deform-legend"><span>normal error 3&deg;</span><img src="./visuals/deformation/colour_bar.png" alt=""><span>25&deg;+</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <!-- TODO: replace with the final entry once the paper is public -->
+      <pre><code>@article{fokin2026lcqremesh,
+  title   = {{LCQRemesh}: Loop-Constrained Quad Remeshing for Animation},
+  author  = {Fokin, Egor and Faghihy, Arya and Tam, Hou In Ivan and Savva, Manolis},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="section" id="Acknowledgments">
+    <div class="container is-max-desktop content">
+      <h2 class="title">Acknowledgments</h2>
+      <p>
+        This work was funded in part by a Canada Research Chair, NSERC Discovery Grants, and enabled by support from the
+        Digital Research Alliance of Canada, and an NVIDIA Academic Grant Award. We thank Denys Iliash, Yizheng Xie, and
+        George Shramko for helpful discussions.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website is licensed under a <a rel="license"
+                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+              The template is borrowed from <a href="https://nerfies.github.io/">Nerfies</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/viewer.js"></script>
+</body>
+
+</html>
