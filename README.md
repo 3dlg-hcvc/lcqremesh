@@ -1,7 +1,7 @@
 # LCQRemesh: Loop-Constrained Quad Remeshing for Animation
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-84C0B8?style=for-the-badge)](https://3dlg-hcvc.github.io/lcqremesh)
-![Paper](https://img.shields.io/badge/Paper-coming%20soon-lightgrey?style=for-the-badge)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.14255-b31b1b.svg?style=for-the-badge)](https://arxiv.org/abs/2612.14255)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=000)](https://huggingface.co/datasets/3dlg-hcvc/lcqremesh)
 
 ![Teaser](docs/visuals/teaser.png)
@@ -115,7 +115,7 @@ install.sh              installs everything
 @article{fokin2026lcqremesh,
   title   = {{LCQRemesh}: Loop-Constrained Quad Remeshing for Animation},
   author  = {Fokin, Egor and Faghihy, Arya and Tam, Hou In Ivan and Savva, Manolis},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.14255},
   year    = {2026}
 }
 ```
