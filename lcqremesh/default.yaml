@@ -28,7 +28,7 @@ clean_triangles: true
 # --- Field processing (paper Sec. 3.2) ---
 # Replace the field on the least confident share of faces with the principal curvature directions
 # (needs a per-face `confidence` in the field file; 0 keeps the field as given).
-curvature_share: 0.25
+curvature_share: 0
 # Align the field with every boundary; faces within `boundary_free_steps` of a boundary may turn freely.
 align_boundary: true
 boundary_free_steps: 4.0
